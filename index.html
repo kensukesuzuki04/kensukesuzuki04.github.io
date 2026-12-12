@@ -122,6 +122,24 @@ const NEWS = [
 ];
 
 // ============================================================
+//  COAUTHOR LINKS — name: "URL"
+//  Any name below that appears in a paper's "coauthors" text is
+//  turned into a link automatically. Leave "" for no link.
+// ============================================================
+
+const COAUTHORS = {
+  "Yasuhiro Doi":      "",
+  "Hayato Kato":       "",
+  "Motoaki Takahashi": "",
+  "Junfu Zhang":       "",
+  "Zeyi Qian":         "",
+  "Li Shen":           "",
+  "Xiaocong Xu":       "",
+  "Nick Wang":         "",
+  "Abhishek Mallick":  ""
+};
+
+// ============================================================
 //  PAPER DATA — edit here to add / update papers
 //  Fields:
 //    title       (required)
@@ -271,6 +289,16 @@ function renderNewsList(id, items) {
   }).join('');
 }
 
+function linkCoauthors(text) {
+  Object.keys(COAUTHORS)
+    .filter(function(name) { return COAUTHORS[name]; })
+    .sort(function(a, b) { return b.length - a.length; })
+    .forEach(function(name) {
+      text = text.split(name).join(
+        '<a href="' + COAUTHORS[name] + '" target="_blank" rel="noopener">' + name + '</a>');
+    });
+  return text;
+}
 function renderPaperList(id, papers) {
   document.getElementById(id).innerHTML = papers.map(function(p) {
     var titleEl = p.href
@@ -285,7 +313,7 @@ function renderPaperList(id, papers) {
       d.push(j);
     }
     if (p.note) d.push(p.note);
-    if (p.coauthors) d.push(p.coauthors);
+    if (p.coauthors) d.push(linkCoauthors(p.coauthors));
     var links = [];
     if (p.pdf) links.push('[<a href="' + p.pdf + '" target="_blank" rel="noopener">PDF</a>]');
     if (p.doi) links.push('[<a href="' + p.doi + '" target="_blank" rel="noopener">DOI</a>]');
