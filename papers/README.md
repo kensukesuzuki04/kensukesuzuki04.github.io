@@ -27,7 +27,8 @@ To update the paper:
 Before deleting `gains_foreign_employment_jmp.pdf`, check that nothing still links to the
 old URL (CV, job applications, other websites).
 
-Other copies: as of 2026-12-12 the CV's "Download" link points to
-`https://kensukesuzuki04.github.io/MyGoogleSite/JMP_KSuzuki_latest.pdf` (the separate
-`MyGoogleSite` repo), which still serves the February 2025 version. Point the CV to
-`https://kensukesuzuki04.github.io/papers/foreignemployment_doi_suzuki.pdf` instead.
+Other copies: the old site (`MyGoogleSite` repo, served from its **`gh-pages`** branch at
+`https://kensukesuzuki04.github.io/MyGoogleSite/`) also holds `JMP_KSuzuki_latest.pdf`
+and `CV_KensukeSuzuki.pdf`. Old links may point there, so replace those two files too
+when the paper or the CV changes. The CV itself links to
+`papers/foreignemployment_doi_suzuki.pdf` on this site.
